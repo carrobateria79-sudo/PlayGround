@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Pocket Valley</title>
+  <style>
+    :root{--ink:#26332a;--cream:#fff8dc;--green:#69a94f;--panel:#f6edc8}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#c5d7a5;color:var(--ink);font-family:"Trebuchet MS",Georgia,serif;overflow:hidden}#game{width:min(1180px,100vw);height:100vh;margin:auto;display:grid;grid-template-columns:230px 1fr 230px;gap:10px;padding:10px;background:linear-gradient(#91b4cf 0 115px,#82b65c 115px)}.panel{background:var(--panel);border:4px solid #6b4b32;border-radius:10px;box-shadow:inset 0 0 0 3px #b98e55,0 4px 0 rgba(50,40,25,.25);padding:12px}.topbar{position:absolute;left:250px;right:250px;top:10px;height:100px;z-index:2;color:#fff;text-align:center;text-shadow:2px 2px #3d4e54}.season{font-size:34px;font-weight:900}.dayline{font-size:17px;font-weight:bold}.progress{font-size:13px;margin-top:4px}.left,.right{position:relative;z-index:3;margin-top:115px}.left h2,.right h2{font-size:18px;margin:0 0 9px;border-bottom:2px solid #b98e55;padding-bottom:6px}.stat{font-weight:bold;margin:7px 0}.coins{color:#b47716}.tool{display:flex;align-items:center;gap:8px;width:100%;border:2px solid #b98e55;border-radius:7px;background:#fff7d7;margin:6px 0;padding:7px;font:700 15px "Trebuchet MS";color:var(--ink);cursor:pointer}.tool.active{background:#aee18a;border-color:#4e7a3c}.tool span:first-child{font-size:23px;width:30px}.key{margin-left:auto;font-size:10px;color:#7b704f}.center{position:relative;margin-top:115px;display:grid;place-items:center}.farm-wrap{width:min(66vh,650px);aspect-ratio:1;position:relative}.farm{width:100%;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:7px;padding:8px;border:5px solid #69472f;border-radius:8px;background:#8f6742;box-shadow:0 7px 18px rgba(40,55,25,.25)}.plot{position:relative;border:3px solid #75512f;border-radius:5px;background:#98704a;cursor:pointer;overflow:hidden;box-shadow:inset 0 0 0 2px #ad8052}.plot.tilled{background:linear-gradient(135deg,#70472f 25%,transparent 25%) 0 0/24px 24px,#65402a}.plot.tilled:before{content:"";position:absolute;inset:10%;border:3px dashed rgba(230,181,105,.18);border-radius:50%}.plot.watered{background:linear-gradient(135deg,#553724 25%,transparent 25%) 0 0/24px 24px,#4d3627}.crop{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,4.6vw,58px);filter:drop-shadow(2px 3px 1px rgba(40,30,20,.25));transition:.2s}.crop.seed{font-size:28px}.crop.grown{font-size:58px;animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}.shop-list{display:grid;gap:7px}.seed-card{display:flex;align-items:center;gap:8px;border:2px solid #b98e55;border-radius:7px;background:#fff7d7;padding:6px}.seed-card button{margin-left:auto;border:0;border-radius:5px;background:#5c9648;color:white;font-weight:bold;padding:7px 6px;cursor:pointer}.seed-card button:disabled{background:#b1a98c}.seed-card .emoji{font-size:24px}.seed-card small{display:block;color:#66704e}.weather{font-size:34px}.notice{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) translateY(100px);background:#26332a;color:white;border-radius:7px;padding:9px 14px;z-index:20;transition:.25s;font-weight:bold}.notice.show{transform:translateX(-50%) translateY(0)}.menu-btn{display:none}.touch-tools{display:none}.modal{display:none;position:absolute;z-index:30;inset:115px 240px 10px;background:rgba(35,48,34,.86);place-items:center}.modal.show{display:grid}.modal-card{width:min(420px,90%);background:var(--panel);border:4px solid #6b4b32;border-radius:10px;padding:24px;text-align:center}.modal-card button{border:0;background:#5c9648;color:white;border-radius:7px;padding:10px 18px;font-weight:bold}.season-spring{background:linear-gradient(#91b4cf 0 115px,#82b65c 115px)}.season-summer{background:linear-gradient(#74b6df 0 115px,#78b94f 115px)}.season-fall{background:linear-gradient(#9db4ad 0 115px,#b17d43 115px)}.season-winter{background:linear-gradient(#b9cbd2 0 115px,#d9dfd4 115px)}
+    @media(max-width:800px){body{overflow:auto}#game{height:100dvh;grid-template-columns:70px 1fr 70px;gap:5px;padding:5px}.topbar{left:80px;right:80px;height:90px}.season{font-size:24px}.dayline{font-size:14px}.left,.right{margin-top:95px;padding:7px 4px}.left h2,.right h2{font-size:13px}.left .stat,.left .tool .label,.left .key{display:none}.tool{justify-content:center;padding:5px}.tool span:first-child{width:auto}.right .seed-card{justify-content:center}.right .seed-card div:not(.emoji),.right .seed-card button{display:none}.right .seed-card .emoji{font-size:28px}.shop-list{gap:4px}.center{margin-top:95px}.farm-wrap{width:min(94vw,calc(100dvh - 180px));}.farm{gap:4px;padding:5px}.modal{inset:95px 75px 5px}.notice{bottom:105px}.touch-tools{display:flex;position:fixed;z-index:40;left:50%;bottom:8px;transform:translateX(-50%);gap:7px}.touch-tools button{width:48px;height:48px;border:3px solid #6b4b32;border-radius:9px;background:#fff7d7;font-size:21px}.touch-tools button.active{background:#aee18a}}
+  </style>
+</head>
+<body>
+<div id="game" class="season-spring">
+  <aside class="panel left">
+    <h2>Farmer's Pack</h2>
+    <div class="stat coins">🪙 <span id="coins">20</span></div>
+    <div class="stat">🌱 <span id="harvests">0</span> harvested</div>
+    <button class="tool active" data-tool="hoe"><span>⛏️</span><span class="label">Hoe</span><span class="key">1</span></button>
+    <button class="tool" data-tool="seed"><span>🌱</span><span class="label">Seeds</span><span class="key">2</span></button>
+    <button class="tool" data-tool="water"><span>💧</span><span class="label">Water</span><span class="key">3</span></button>
+    <button class="tool" data-tool="harvest"><span>🧺</span><span class="label">Harvest</span><span class="key">4</span></button>
+  </aside>
+  <header class="topbar"><div class="season" id="season">🌸 SPRING</div><div class="dayline">DAY <span id="day">1</span> / 28 · <span id="time">6:00 AM</span></div><div class="progress" id="progress">Stardew-style mini farm</div></header>
+  <main class="center"><div class="farm-wrap"><div class="farm" id="farm"></div></div></main>
+  <aside class="panel right"><h2>Seed Shop</h2><div class="weather" id="weather">☀️</div><div class="shop-list">
+    <div class="seed-card"><span class="emoji">🥕</span><div>Carrot<small>2-day · 4g</small></div><button data-buy="carrot">Buy</button></div>
+    <div class="seed-card"><span class="emoji">🍓</span><div>Berry<small>3-day · 6g</small></div><button data-buy="berry">Buy</button></div>
+    <div class="seed-card"><span class="emoji">🎃</span><div>Pumpkin<small>4-day · 8g</small></div><button data-buy="pumpkin">Buy</button></div>
+  </div></aside>
+  <div class="touch-tools"><button data-tool="hoe" class="active">⛏️</button><button data-tool="seed">🌱</button><button data-tool="water">💧</button><button data-tool="harvest">🧺</button></div>
+  <div class="notice" id="notice"></div>
+  <div class="modal" id="modal"><div class="modal-card"><h1 id="modalTitle">Season Complete</h1><p id="modalText"></p><button id="nextSeason">Next Season</button></div></div>
+</div>
+<script>
+const crops={carrot:{emoji:'🥕',days:2,price:4,sell:8},berry:{emoji:'🍓',days:3,price:6,sell:12},pumpkin:{emoji:'🎃',days:4,price:8,sell:18}};
+const seasons=[{name:'SPRING',emoji:'🌸',weather:'☀️',crop:'🌼'},{name:'SUMMER',emoji:'☀️',weather:'🌤️',crop:'🌻'},{name:'FALL',emoji:'🍂',weather:'🌧️',crop:'🍁'},{name:'WINTER',emoji:'❄️',weather:'❄️',crop:'⛄'}];
+let state={coins:20,harvests:0,day:1,season:0,time:360,tool:'hoe',selected:'carrot',plots:Array.from({length:9},()=>({tilled:false,watered:false,crop:null,age:0}))};
+const farm=document.getElementById('farm'),noticeEl=document.getElementById('notice');
+function render(){
+  document.getElementById('coins').textContent=state.coins;document.getElementById('harvests').textContent=state.harvests;document.getElementById('day').textContent=state.day;document.getElementById('season').textContent=seasons[state.season].emoji+' '+seasons[state.season].name;document.getElementById('weather').textContent=seasons[state.season].weather;
+  document.getElementById('time').textContent=((state.time/60|0)%12||12)+':'+String(state.time%60).padStart(2,'0')+' '+(state.time>=720?'PM':'AM');
+  document.getElementById('game').className='season-'+seasons[state.season].name.toLowerCase();
+  document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===state.tool));document.querySelectorAll('.touch-tools button').forEach(b=>b.classList.toggle('active',b.dataset.tool===state.tool));
+  farm.innerHTML='';state.plots.forAll?.();
+  state.plots.forEach((p,i)=>{const d=document.createElement('button');d.className='plot'+(p.tilled?' tilled':'')+(p.watered?' watered':'');d.setAttribute('aria-label','Farm plot '+(i+1));if(p.crop){const c=crops[p.crop],grown=p.age>=c.days;d.innerHTML=`<div class="crop ${grown?'grown':'seed'}">${grown?c.emoji:'🌱'}</div>`}d.onclick=()=>act(i);farm.appendChild(d)});
+}
+function notice(t){noticeEl.textContent=t;noticeEl.classList.add('show');clearTimeout(noticeEl.t);noticeEl.t=setTimeout(()=>noticeEl.classList.remove('show'),1400)}
+function act(i){const p=state.plots[i],c=p.crop&&crops[p.crop];state.time+=30;
+  if(state.tool==='hoe'){if(p.tilled&&!p.crop)notice('Already tilled');else if(p.crop)notice('Harvest it first');else{p.tilled=true;notice('Soil tilled')} }
+  else if(state.tool==='seed'){if(!p.tilled){notice('Till the soil first')}else if(p.crop){notice('Plot already planted')}else{const seed=crops[state.selected];if(state.coins<seed.price){notice('Need more coins')}else{state.coins-=seed.price;p.crop=state.selected;p.age=0;p.watered=false;notice(state.selected+' planted')}}}
+  else if(state.tool==='water'){if(!p.tilled)notice('Till first');else if(!p.crop)notice('Nothing to water');else{p.watered=true;notice('Crop watered')} }
+  else if(state.tool==='harvest'){if(p.crop&&p.age>=c.days){state.coins+=c.sell;state.harvests++;p.crop=null;p.age=0;p.tilled=false;p.watered=false;notice('Sold for '+c.sell+' coins')}else if(p.crop)notice('Not ready');else notice('Nothing to harvest')}
+  if(state.time>=1260)advanceDay();render();
+}
+function advanceDay(){state.day++;state.time=360;if(seasons[state.season].weather==='🌧️'){state.plots.forEach(p=>{if(p.tilled)p.watered=true})}state.plots.forEach(p=>{if(p.crop&&p.watered)p.age++;p.watered=false});if(state.day>28){showSeason()}}
+function showSeason(){const earned=state.harvests;document.getElementById('modalTitle').textContent=seasons[state.season].emoji+' '+seasons[state.season].name+' complete';document.getElementById('modalText').textContent=`You harvested ${earned} crop${earned===1?'':'s'} and banked ${state.coins} coins.`;document.getElementById('modal').classList.add('show')}
+document.getElementById('nextSeason').onclick=()=>{state.season=(state.season+1)%4;state.day=1;state.time=360;state.plots.forEach(p=>{p.watered=false});document.getElementById('modal').classList.remove('show');notice('Welcome to '+seasons[state.season].name);render()};
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{state.tool=b.dataset.tool;render()});document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{state.selected=b.dataset.buy;state.tool='seed';render();notice(crops[state.selected].emoji+' seeds selected')});document.querySelectorAll('.seed-card button').forEach(b=>b.addEventListener('mouseenter',()=>{}));
+document.addEventListener('keydown',e=>{const map={'1':'hoe','2':'seed','3':'water','4':'harvest'};if(map[e.key]){state.tool=map[e.key];render()}});render();
+</script>
+</body>
+</html>
